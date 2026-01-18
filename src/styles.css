@@ -54,6 +54,8 @@ body {
     position: absolute;
     margin-left: var(--ml, 0);
     margin-bottom: var(--mb, 0);
+
+    transition: transform 0.3s ease;
 }
 
 .piece.white {
@@ -63,4 +65,21 @@ body {
     background: #272727;
 }
 
+.piece.dead {
+    animation: explode 0.4s;
+}
 
+@keyframes explode {
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+.winner-message {
+    background: #fff;
+    padding: 40px 60px;
+    font-size: 32px;
+    font-weight: bold;
+    border-radius: 12px;
+}
